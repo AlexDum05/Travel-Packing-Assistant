@@ -11,9 +11,7 @@ export default function Home() {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
         <Typography variant="h4">Excursiile Tale</Typography>
-        <Button variant="contained" color="primary" onClick={() => navigate('/create')}>
-          + Adaugă Excursie
-        </Button>
+        {/* Butonul "+ Adaugă Excursie" a fost șters de aici, deoarece există deja în bara albastră de sus */}
       </Box>
 
       {trips.length === 0 ? (

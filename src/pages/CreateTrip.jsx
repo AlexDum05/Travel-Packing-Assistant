@@ -1,6 +1,6 @@
 import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Typography, Box, TextField, Button, MenuItem, Paper } from '@mui/material';
+import { Typography, Box, TextField, Button, MenuItem, Paper, Stack } from '@mui/material';
 import { v4 as uuidv4 } from 'uuid';
 import { TripContext } from '../context/TripContext';
 import starterItems from '../data/starterItems.json';
@@ -16,16 +16,41 @@ export default function CreateTrip() {
     notes: ''
   });
 
+  // Obținem data de azi în format YYYY-MM-DD
+  const today = new Date().toISOString().split('T')[0];
+
   const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    // Validare Destinație: doar litere și spații
+    if (name === 'destination') {
+      const regex = /^[a-zA-Z\s]*$/;
+      if (!regex.test(value)) return;
+    }
+
+    // Validare Dată: prevenim tastarea unui an mai lung de 4 cifre
+    if (name === 'startDate') {
+      const year = value.split('-')[0];
+      if (year && year.length > 4) return; 
+    }
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: value
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     
+    if (formData.destination.trim() === '') return;
+    
+    // Verificare finală de siguranță (să nu fie din trecut)
+    if (formData.startDate < today) {
+      alert("Te rugăm să selectezi o dată începând de azi.");
+      return;
+    }
+
     const initialList = [
       ...starterItems.General,
       ...(starterItems[formData.type] || [])
@@ -49,11 +74,12 @@ export default function CreateTrip() {
           <TextField
             fullWidth
             required
-            label="Destinație"
+            label="Destinație (Doar litere)"
             name="destination"
             value={formData.destination}
             onChange={handleChange}
             margin="normal"
+            helperText="Ex: Paris, Roma, Maldive"
           />
           <TextField
             fullWidth
@@ -61,6 +87,10 @@ export default function CreateTrip() {
             label="Data de început"
             name="startDate"
             type="date"
+            inputProps={{ 
+              min: today, 
+              max: "9999-12-31" // Forțează limita de 4 cifre și în calendarul nativ 
+            }} 
             slotProps={{ inputLabel: { shrink: true } }}
             value={formData.startDate}
             onChange={handleChange}
@@ -88,9 +118,25 @@ export default function CreateTrip() {
             onChange={handleChange}
             margin="normal"
           />
-          <Button type="submit" variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
-            Salvează Excursia
-          </Button>
+          
+          <Stack direction="row" spacing={2} sx={{ mt: 3 }}>
+            <Button 
+              variant="outlined" 
+              color="inherit" 
+              fullWidth 
+              onClick={() => navigate('/')}
+            >
+              Anulează
+            </Button>
+            <Button 
+              type="submit" 
+              variant="contained" 
+              color="primary" 
+              fullWidth
+            >
+              Salvează Excursia
+            </Button>
+          </Stack>
         </form>
       </Paper>
     </Box>
