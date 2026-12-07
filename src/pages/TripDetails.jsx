@@ -4,7 +4,7 @@ import { TripContext } from '../context/TripContext';
 import { v4 as uuidv4 } from 'uuid';
 import {
   Typography, Box, TextField, Button, List, ListItem, ListItemText, 
-  Checkbox, LinearProgress, Paper, CircularProgress, Alert 
+  Checkbox, LinearProgress, Paper, CircularProgress, Alert, Divider 
 } from '@mui/material';
 
 export default function TripDetails() {
@@ -15,13 +15,11 @@ export default function TripDetails() {
   const trip = trips.find(t => t.id === id);
   const [newItemName, setNewItemName] = useState('');
 
-  // Stări pentru vreme și locație
   const [geoData, setGeoData] = useState(null);
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Efect pentru a lua coordonatele, urmat de temperatura curentă
   useEffect(() => {
     if (!trip) return;
 
@@ -29,7 +27,6 @@ export default function TripDetails() {
       setLoading(true);
       setError(null);
       try {
-        // 1. Luăm coordonatele
         const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${trip.destination}&count=1`);
         const geoJson = await geoRes.json();
         
@@ -40,7 +37,6 @@ export default function TripDetails() {
         const location = geoJson.results[0];
         setGeoData(location);
 
-        // 2. Luăm temperatura curentă folosind coordonatele
         const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current_weather=true`);
         const weatherJson = await weatherRes.json();
         
@@ -152,6 +148,21 @@ export default function TripDetails() {
           />
           <Button type="submit" variant="contained" sx={{ ml: 2, textTransform: 'none' }}>Adaugă</Button>
         </form>
+
+        {/* Linia despărțitoare și butonul de salvare/închidere adăugate aici */}
+        <Divider sx={{ my: 4 }} />
+        
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Button 
+            variant="contained" 
+            color="success" 
+            size="large" 
+            onClick={() => navigate('/')}
+            sx={{ px: 4 }}
+          >
+            Salvează și Închide
+          </Button>
+        </Box>
       </Paper>
     </Box>
   );

@@ -16,19 +16,19 @@ export default function CreateTrip() {
     notes: ''
   });
 
-  // Obținem data de azi în format YYYY-MM-DD
+  // Stare nouă pentru a controla vizualizarea datei (text gol vs calendar)
+  const [dateInputType, setDateInputType] = useState('text');
+
   const today = new Date().toISOString().split('T')[0];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    // Validare Destinație: doar litere și spații
     if (name === 'destination') {
       const regex = /^[a-zA-Z\s]*$/;
       if (!regex.test(value)) return;
     }
 
-    // Validare Dată: prevenim tastarea unui an mai lung de 4 cifre
     if (name === 'startDate') {
       const year = value.split('-')[0];
       if (year && year.length > 4) return; 
@@ -45,7 +45,6 @@ export default function CreateTrip() {
     
     if (formData.destination.trim() === '') return;
     
-    // Verificare finală de siguranță (să nu fie din trecut)
     if (formData.startDate < today) {
       alert("Te rugăm să selectezi o dată începând de azi.");
       return;
@@ -86,10 +85,16 @@ export default function CreateTrip() {
             required
             label="Data de început"
             name="startDate"
-            type="date"
+            // Trucul aici: e text la început, devine 'date' când dai click
+            type={dateInputType}
+            onFocus={() => setDateInputType('date')}
+            onBlur={() => {
+              if (!formData.startDate) setDateInputType('text');
+            }}
+            placeholder="dd/mm/yyyy"
             inputProps={{ 
               min: today, 
-              max: "9999-12-31" // Forțează limita de 4 cifre și în calendarul nativ 
+              max: "9999-12-31" 
             }} 
             slotProps={{ inputLabel: { shrink: true } }}
             value={formData.startDate}
