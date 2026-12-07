@@ -1,0 +1,19 @@
+{
+  "General": [
+    { "id": "g1", "name": "Periuță de dinți", "packed": false },
+    { "id": "g2", "name": "Pastă de dinți", "packed": false },
+    { "id": "g3", "name": "Deodorant", "packed": false },
+    { "id": "g4", "name": "Încărcător telefon", "packed": false },
+    { "id": "g5", "name": "Lenjerie intimă", "packed": false }
+  ],
+  "Leisure": [
+    { "id": "l1", "name": "Tricou", "packed": false },
+    { "id": "l2", "name": "Ochelari de soare", "packed": false },
+    { "id": "l3", "name": "Cremă SPF", "packed": false }
+  ],
+  "Business": [
+    { "id": "b1", "name": "Cămașă", "packed": false },
+    { "id": "b2", "name": "Laptop", "packed": false },
+    { "id": "b3", "name": "Agendă", "packed": false }
+  ]
+}
