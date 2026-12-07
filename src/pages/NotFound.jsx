@@ -5,11 +5,11 @@ export default function NotFound() {
   const navigate = useNavigate();
 
   return (
-    <Box textAlign="center" mt={10}>
+    <Box sx={{ textAlign: 'center', mt: 10 }}>
       <Typography variant="h3" gutterBottom>
         404
       </Typography>
-      <Typography variant="h6" color="text.secondary" paragraph>
+      <Typography variant="h6" color="text.secondary" sx={{ mb: 2 }}>
         Pagina pe care o cauți nu a fost găsită.
       </Typography>
       <Button variant="outlined" onClick={() => navigate('/')}>

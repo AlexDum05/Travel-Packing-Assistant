@@ -9,24 +9,23 @@ export default function Home() {
 
   return (
     <Box>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={4}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
         <Typography variant="h4">Excursiile Tale</Typography>
         <Button variant="contained" color="primary" onClick={() => navigate('/create')}>
           + Adaugă Excursie
         </Button>
       </Box>
 
-      {/* Cerința: State-uri specifice (Empty state) */}
       {trips.length === 0 ? (
-        <Box textAlign="center" mt={10}>
-          <Typography variant="body1" color="text.secondary" paragraph>
+        <Box sx={{ textAlign: 'center', mt: 10 }}>
+          <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
             Momentan nu ai nicio excursie planificată.
           </Typography>
         </Box>
       ) : (
         <Grid container spacing={3}>
           {trips.map((trip) => (
-            <Grid item xs={12} sm={6} md={4} key={trip.id}>
+            <Grid xs={12} sm={6} md={4} key={trip.id}>
               <Card>
                 <CardContent>
                   <Typography variant="h6">{trip.destination}</Typography>

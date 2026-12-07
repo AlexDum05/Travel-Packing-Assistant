@@ -25,7 +25,7 @@ export default function TripDetails() {
   // Tratăm cazul în care cineva tastează un URL greșit sau șterge excursia
   if (!trip) {
     return (
-      <Box textAlign="center" mt={5}>
+      <Box sx={{ textAlign: 'center', mt: 5 }}>
         <Typography variant="h5">Excursia nu a fost găsită.</Typography>
         <Button variant="outlined" onClick={() => navigate('/')} sx={{ mt: 2 }}>Înapoi acasă</Button>
       </Box>
@@ -59,11 +59,11 @@ export default function TripDetails() {
   const locationInfo = apiData?.results?.[0];
 
   return (
-    <Box maxWidth="md" mx="auto">
+    <Box sx={{ maxWidth: 'md', mx: 'auto' }}>
       <Button onClick={() => navigate('/')} sx={{ mb: 2 }}>← Înapoi la Excursii</Button>
       
       <Typography variant="h4" gutterBottom>{trip.destination}</Typography>
-      <Typography color="text.secondary" paragraph>{trip.startDate} • {trip.type}</Typography>
+      <Typography color="text.secondary" sx={{ mb: 2 }}>{trip.startDate} • {trip.type}</Typography>
 
       {/* Demonstrarea stărilor: Loading, Error, Success, Empty (cerință proiect) */}
       <Paper sx={{ p: 2, mb: 4, bgcolor: '#e3f2fd' }}>
@@ -87,8 +87,8 @@ export default function TripDetails() {
         <Typography variant="h5" gutterBottom>Lista de Bagaje</Typography>
         
         {/* Bara de progres */}
-        <Box display="flex" alignItems="center" mb={2}>
-          <Box flexGrow={1} mr={2}>
+        <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+          <Box sx={{ flexGrow: 1, mr: 2 }}>
             <LinearProgress variant="determinate" value={progress} />
           </Box>
           <Typography variant="body2" color="text.secondary">{Math.round(progress)}%</Typography>

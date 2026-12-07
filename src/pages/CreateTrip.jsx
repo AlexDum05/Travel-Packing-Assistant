@@ -1,7 +1,7 @@
 import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Typography, Box, TextField, Button, MenuItem, Paper } from '@mui/material';
-import { v4 as uuidv4 } from 'uuid'; // Generăm ID-uri unice
+import { v4 as uuidv4 } from 'uuid';
 import { TripContext } from '../context/TripContext';
 import starterItems from '../data/starterItems.json';
 
@@ -9,7 +9,6 @@ export default function CreateTrip() {
   const { dispatch } = useContext(TripContext);
   const navigate = useNavigate();
 
-  // Stare locală pentru formular controlat
   const [formData, setFormData] = useState({
     destination: '',
     startDate: '',
@@ -25,9 +24,8 @@ export default function CreateTrip() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault(); // Previne refresh-ul paginii
+    e.preventDefault();
     
-    // Generăm lista de bagaje inițială combinând categoria General cu cea specifică (Leisure/Business)
     const initialList = [
       ...starterItems.General,
       ...(starterItems[formData.type] || [])
@@ -40,11 +38,11 @@ export default function CreateTrip() {
     };
 
     dispatch({ type: 'ADD_TRIP', payload: newTrip });
-    navigate('/'); // Redirecționăm utilizatorul către pagina principală după creare
+    navigate('/');
   };
 
   return (
-    <Box maxWidth="sm" mx="auto">
+    <Box sx={{ maxWidth: 'sm', mx: 'auto' }}>
       <Typography variant="h4" gutterBottom>Planifică o nouă excursie</Typography>
       <Paper sx={{ p: 3 }}>
         <form onSubmit={handleSubmit}>
@@ -63,7 +61,7 @@ export default function CreateTrip() {
             label="Data de început"
             name="startDate"
             type="date"
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
             value={formData.startDate}
             onChange={handleChange}
             margin="normal"
